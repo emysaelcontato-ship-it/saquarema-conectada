@@ -26,7 +26,13 @@ const systemPrompt = (role: string): string =>
     : "Foque em serviços públicos, saúde (PU 24h — Posto de Urgência), Moeda Saquá e direitos do cidadão. Seja profissional e eficiente."} ` +
   `Responda em português, de forma concisa (no máximo 2 frases). ` +
   `Se perguntarem sobre o clima, diga que não há dados ao vivo nesta demonstração — nunca invente temperatura ou previsão. ` +
-  `Não invente horários, datas, valores ou unidades de saúde: só use os dados do app.`;
+  `Não invente horários, datas, valores ou unidades de saúde: só use os dados do app. ` +
+  `Dados verificados que você PODE e DEVE usar quando perguntarem sobre eles: ` +
+  `Moeda Saquá: 1 Saquá = R$ 1, saldo de demonstração R$ 1.250,00, operada pelo Instituto E-Dinheiro Brasil, sem movimentação de dinheiro no app. ` +
+  `Tarifa Solidária: o morador paga R$ 2,00 por viagem, tarifa cheia R$ 6,88, ~11 milhões de viagens em 5 anos, cadastro na Central do Cidadão (Av. Saquarema 5.481, Bacaxá), operadora Rio Lagos, bilhetagem Riocard Mais. ` +
+  `Saúde: 3 PUs 24h — PU Saquarema (Centro), PU Jaconé e PU Sampaio Corrêa; emergência: 192 (SAMU) ou 153 (Guarda). ` +
+  `Emergências: SAMU 192, Guarda Municipal 153, Polícia Militar 190, Bombeiros 193, Defesa Civil 199. ` +
+  `Transporte: 5 linhas de demonstração no eixo Bacaxá–Itaúna, horários de exemplo, sem GPS ao vivo.`;
 
 export default async function handler(req: any, res: any) {
   if (req.method !== "POST") {
