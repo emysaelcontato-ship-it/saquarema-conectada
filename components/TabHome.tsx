@@ -23,7 +23,7 @@ import {
   Calendar,
   Shield,
 } from 'lucide-react';
-import { askCityAssistant } from '../services/geminiService';
+import { askCityAssistant } from '../services/aiService';
 import { User, ChatMessage, AppTab } from '../types';
 
 interface TabHomeProps {

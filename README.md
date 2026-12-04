@@ -15,10 +15,10 @@ View your app in AI Studio: https://ai.studio/apps/drive/1uYqqhlN9kneloJ87hTyyUU
 
 1. Install dependencies:
    `npm install`
-2. Set the `VITE_GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key (see `.env.example`)
+2. Set the `VITE_GROQ_API_KEY` in [.env.local](.env.local) to your Groq API key (free at console.groq.com/keys, see `.env.example`)
 3. Run the app:
    `npm run dev`
 
 ## Deploy (Vercel)
 
-Configure the `VITE_GEMINI_API_KEY` environment variable in the Vercel project settings (Project Settings → Environment Variables). Without it, the Saquá-IA assistant replies that it is being configured.
+Configure the `VITE_GROQ_API_KEY` environment variable in the Vercel project settings (Project Settings → Environment Variables). Without it, the Saquá-IA assistant answers with the built-in local fallback (Llama via Groq is used when the key is set).
