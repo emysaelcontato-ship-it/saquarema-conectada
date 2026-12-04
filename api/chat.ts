@@ -53,7 +53,7 @@ export default async function handler(req: any, res: any) {
 
   for (const model of MODELS) {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 12000);
+    const timeout = setTimeout(() => controller.abort(), 40000);
     try {
       const r = await fetch(GROQ_URL, {
         method: "POST",
@@ -68,7 +68,7 @@ export default async function handler(req: any, res: any) {
             { role: "user", content: question },
           ],
           temperature: 0.7,
-          max_tokens: 300,
+          max_tokens: 200,
         }),
         signal: controller.signal,
       });

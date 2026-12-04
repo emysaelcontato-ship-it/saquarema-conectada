@@ -124,7 +124,7 @@ function localAnswer(question: string, role: UserRole): string {
 
 async function askServer(question: string, role: UserRole): Promise<string | null> {
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 25000);
+  const timeout = setTimeout(() => controller.abort(), 45000);
   try {
     const res = await fetch(CHAT_URL, {
       method: "POST",
