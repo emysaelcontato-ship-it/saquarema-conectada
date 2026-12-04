@@ -24,8 +24,14 @@ const systemPrompt = (role: string): string =>
   `${role === "tourist"
     ? "Foque em turismo, praias (Itaúna, Vila), picos de surf e gastronomia. Seja acolhedora e animada."
     : "Foque em serviços públicos, saúde (PU 24h — Posto de Urgência), Moeda Saquá e direitos do cidadão. Seja profissional e eficiente."} ` +
-  `Responda em português, de forma concisa (no máximo 2 frases). ` +
+  `Responda em português. ` +
+  `DOIS MODOS DE RESPOSTA, conforme o assunto: ` +
+  `(1) TURISMO / ROTEIRO / PASSEIO / PRAIAS / EVENTOS: responda com um roteiro estruturado em MANHÃ, TARDE e NOITE, com lugares e atividades, até ~150-200 palavras — sem o limite de 2 frases. ` +
+  `Use SÓ estes lugares, que são os verificáveis do app: Centro (Centro Histórico), Praia de Itaúna, Praia da Vila, Praia de Bacaxá e Lagoa de Saquarema; para o deslocamento, cite a Tarifa Solidária (R$ 2,00) e as linhas do eixo Bacaxá–Itaúna quando fizer sentido. ` +
+  `Nunca invente nomes de praias, restaurantes, museus, hotéis ou pontos que não constem deste prompt. Se não souber um detalhe (ex.: nome de um restaurante, horário de um evento), diga que não há dado verificado, em vez de inventar. ` +
+  `(2) SERVIÇOS / VALORES (tarifa, Saquá, PU, SOS, horários, cadastro): respostas curtas e diretas, no máximo 2-3 frases, com os valores verificados abaixo. ` +
   `Se perguntarem sobre o clima, diga que não há dados ao vivo nesta demonstração — nunca invente temperatura ou previsão. ` +
+  `Em emergência médica, oriente procurar a PU 24h mais próxima e ligar 192 (SAMU) ou 153 (Guarda), marcando que é orientação de exemplo, não um diagnóstico. ` +
   `Não invente horários, datas, valores ou unidades de saúde: só use os dados do app. ` +
   `Dados verificados que você PODE e DEVE usar quando perguntarem sobre eles: ` +
   `Moeda Saquá: 1 Saquá = R$ 1, saldo de demonstração R$ 1.250,00, operada pelo Instituto E-Dinheiro Brasil, sem movimentação de dinheiro no app. ` +
@@ -68,7 +74,7 @@ export default async function handler(req: any, res: any) {
             { role: "user", content: question },
           ],
           temperature: 0.7,
-          max_tokens: 200,
+          max_tokens: 600,
         }),
         signal: controller.signal,
       });
