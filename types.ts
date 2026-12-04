@@ -4,7 +4,11 @@ export enum AppTab {
   HEALTH = 'HEALTH',
   PANIC = 'PANIC',
   EVENTS = 'EVENTS',
-  EXPLORE = 'EXPLORE'
+  EXPLORE = 'EXPLORE',
+  WEATHER = 'WEATHER',
+  COMMERCE = 'COMMERCE',
+  COMMUNITY = 'COMMUNITY',
+  CITYPANEL = 'CITYPANEL'
 }
 
 export type UserRole = 'resident' | 'tourist';

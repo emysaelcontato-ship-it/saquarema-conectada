@@ -9,13 +9,17 @@
  */
 
 import React, { useState } from 'react';
-import { Home, Bus, Heart, AlertTriangle, User as UserIcon, ChevronRight, Waves, LogOut, Calendar, Bell, X } from 'lucide-react';
+import { Home, Bus, Heart, AlertTriangle, User as UserIcon, ChevronRight, Waves, LogOut, Calendar, Bell, X, CloudSun, Store, Users } from 'lucide-react';
 import { AppTab, User, UserRole } from '../types';
 import TabHome from './TabHome';
 import TabTransport from './TabTransport';
 import TabHealth from './TabHealth';
 import TabPanic from './TabPanic';
 import TabEvents from './TabEvents';
+import TabWeather from './TabWeather';
+import TabCommerce from './TabCommerce';
+import TabCommunity from './TabCommunity';
+import CityPanel from './CityPanel';
 
 interface DashboardProps {
   role: UserRole;
@@ -48,6 +52,9 @@ const Dashboard: React.FC<DashboardProps> = ({ role, onLogout }) => {
       ? [{ id: AppTab.HEALTH, icon: Heart, label: 'Saúde', color: 'rose' }]
       : [{ id: AppTab.EVENTS, icon: Calendar, label: 'Eventos', color: 'purple' }]
     ),
+    { id: AppTab.WEATHER, icon: CloudSun, label: 'Clima', color: 'sky' },
+    { id: AppTab.COMMERCE, icon: Store, label: 'Comércio', color: 'emerald' },
+    { id: AppTab.COMMUNITY, icon: Users, label: 'Comunidade', color: 'violet' },
     { id: AppTab.PANIC, icon: AlertTriangle, label: 'SOS', color: 'red' },
   ];
 
@@ -57,6 +64,10 @@ const Dashboard: React.FC<DashboardProps> = ({ role, onLogout }) => {
       case AppTab.TRANSPORT: return <TabTransport />;
       case AppTab.HEALTH: return isResident ? <TabHealth /> : <TabHome user={user} onNavigate={setActiveTab} />;
       case AppTab.EVENTS: return !isResident ? <TabEvents /> : <TabHome user={user} onNavigate={setActiveTab} />;
+      case AppTab.WEATHER: return <TabWeather />;
+      case AppTab.COMMERCE: return <TabCommerce />;
+      case AppTab.COMMUNITY: return <TabCommunity />;
+      case AppTab.CITYPANEL: return <CityPanel />;
       case AppTab.PANIC: return <TabPanic />;
       default: return <TabHome user={user} onNavigate={setActiveTab} />;
     }

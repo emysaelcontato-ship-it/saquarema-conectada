@@ -9,7 +9,7 @@
  */
 
 import React, { useState } from 'react';
-import { Clock, Activity, Building2, X } from 'lucide-react';
+import { Clock, Activity, Building2, X, CalendarDays } from 'lucide-react';
 
 const TabHealth: React.FC = () => {
   // Unidades de urgência 24h (PU) de Saquarema — dados de demonstração
@@ -70,6 +70,16 @@ const TabHealth: React.FC = () => {
     medium: { bg: 'bg-amber-100', text: 'text-amber-700', dot: 'bg-amber-500', ring: 'ring-amber-100' },
     high: { bg: 'bg-red-100', text: 'text-red-700', dot: 'bg-red-500', ring: 'ring-red-100' },
   };
+
+  // ===== AGENDAMENTO DE DEMONSTRAÇÃO (3 passos) =====
+  // Nenhuma consulta real é marcada. Dias de exemplo, sem data real.
+  const [showBooking, setShowBooking] = useState(false);
+  const [bookStep, setBookStep] = useState(0);
+  const [bookUnit, setBookUnit] = useState('');
+  const [bookDay, setBookDay] = useState('');
+  const exampleDays = ['Segunda-feira (exemplo)', 'Terça-feira (exemplo)', 'Quarta-feira (exemplo)'];
+  const openBooking = () => { setShowBooking(true); setBookStep(0); setBookUnit(''); setBookDay(''); };
+  const closeBooking = () => { setShowBooking(false); setBookStep(0); };
 
   return (
     <div className="space-y-6 lg:space-y-8">
@@ -177,6 +187,60 @@ const TabHealth: React.FC = () => {
           )}
         </div>
       )}
+
+      {/* ===== AGENDAR CONSULTA DE EXEMPLO ===== */}
+      <div className="glass-card p-5 rounded-2xl shadow-glass">
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <div className="flex items-center gap-2">
+              <CalendarDays className="w-5 h-5 text-ocean-600" />
+              <h3 className="font-bold text-slate-800">Agendar consulta de exemplo</h3>
+            </div>
+            <p className="text-xs text-slate-500 mt-1">Demonstração — nenhuma consulta real é marcada. Sem telemedicina real.</p>
+          </div>
+          <span className="text-[10px] uppercase tracking-wider bg-slate-100 text-slate-500 rounded-full px-3 py-1 font-bold">Demonstração</span>
+        </div>
+        {!showBooking && (
+          <button onClick={openBooking} className="mt-4 w-full bg-ocean-500 text-white text-sm font-bold px-4 py-2.5 rounded-xl hover:opacity-90 active:scale-95 transition-all">
+            Agendar consulta de exemplo
+          </button>
+        )}
+        {showBooking && (
+          <div className="mt-4">
+            <div className="flex items-start justify-between gap-3">
+              <p className="text-sm font-semibold text-slate-800">
+                {bookStep === 0 && 'Passo 1 de 3 — Escolha a unidade'}
+                {bookStep === 1 && 'Passo 2 de 3 — Escolha o dia de exemplo'}
+                {bookStep === 2 && 'Passo 3 de 3 — Confirmar'}
+              </p>
+              <button onClick={closeBooking} aria-label="Fechar agendamento" className="p-2 rounded-xl bg-slate-100 text-slate-500 hover:bg-slate-200"><X className="w-4 h-4" /></button>
+            </div>
+            {bookStep === 0 && (
+              <div className="grid gap-2 mt-3">
+                {healthUnits.map((u) => (
+                  <button key={u.name} onClick={() => { setBookUnit(u.name); setBookStep(1); }} className="text-left bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-medium text-slate-700 hover:bg-ocean-50 hover:border-ocean-200">{u.name} — {u.location}</button>
+                ))}
+              </div>
+            )}
+            {bookStep === 1 && (
+              <div className="grid gap-2 mt-3">
+                {exampleDays.map((d) => (
+                  <button key={d} onClick={() => { setBookDay(d); setBookStep(2); }} className="text-left bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-medium text-slate-700 hover:bg-ocean-50 hover:border-ocean-200">{d}</button>
+                ))}
+                <button onClick={() => setBookStep(0)} className="text-left text-xs font-bold text-ocean-600 px-2 py-1">← Voltar para a unidade</button>
+              </div>
+            )}
+            {bookStep === 2 && (
+              <div className="mt-3 bg-ocean-50 border border-ocean-100 rounded-2xl p-4">
+                <p className="text-xs font-bold uppercase tracking-wider text-ocean-600">Demonstração</p>
+                <p className="text-sm font-bold text-slate-800 mt-2">Agendamento de demonstração — nenhuma consulta real foi marcada.</p>
+                <p className="text-xs text-slate-600 mt-2">Unidade: {bookUnit} • Dia: {bookDay} • Sem data real, sem vaga real, sem telemedicina.</p>
+                <button onClick={closeBooking} className="mt-3 bg-ocean-500 text-white text-sm font-bold px-4 py-2.5 rounded-xl hover:opacity-90 active:scale-95 transition-all">Concluir</button>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
 
       {/* ===== CAMPANHAS ATIVAS ===== */}
       <div>

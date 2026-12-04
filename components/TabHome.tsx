@@ -22,6 +22,10 @@ import {
   Heart,
   Calendar,
   Shield,
+  CloudSun,
+  Store,
+  Users,
+  LayoutDashboard,
 } from 'lucide-react';
 import { askCityAssistant } from '../services/aiService';
 import { User, ChatMessage, AppTab } from '../types';
@@ -73,6 +77,10 @@ const TabHome: React.FC<TabHomeProps> = ({ user, onNavigate }) => {
     { label: 'Tarifa Solidária', desc: 'R$ 2,00 por viagem', tab: AppTab.TRANSPORT, scroll: null },
     { label: 'Transporte', desc: 'Linhas de ônibus — horários de exemplo', tab: AppTab.TRANSPORT, scroll: null },
     { label: 'Saúde — PU 24h', desc: 'PU Saquarema, Jaconé e Sampaio Corrêa', tab: AppTab.HEALTH, scroll: null },
+    { label: 'Clima e Alertas', desc: 'Previsão e alertas de exemplo', tab: AppTab.WEATHER, scroll: null },
+    { label: 'Comércio parceiro', desc: 'Empresas de exemplo — Aceita Saquá', tab: AppTab.COMMERCE, scroll: null },
+    { label: 'Comunidade', desc: 'Avisos de exemplo da cidade', tab: AppTab.COMMUNITY, scroll: null },
+    { label: 'Painel da Cidade', desc: 'Visão de demonstração para gestor', tab: AppTab.CITYPANEL, scroll: null },
     { label: 'SOS', desc: 'SAMU 192, Bombeiros 193, PM 190, Defesa Civil 199, Guarda 153', tab: AppTab.PANIC, scroll: null },
     { label: 'Eventos', desc: 'Eventos da cidade', tab: AppTab.EVENTS, scroll: null },
   ];
@@ -87,6 +95,9 @@ const TabHome: React.FC<TabHomeProps> = ({ user, onNavigate }) => {
   };
   const categories = [
     { label: 'Saúde', icon: Stethoscope, tab: AppTab.HEALTH, residentOnly: true },
+    { label: 'Clima', icon: CloudSun, tab: AppTab.WEATHER, residentOnly: false },
+    { label: 'Comércio', icon: Store, tab: AppTab.COMMERCE, residentOnly: false },
+    { label: 'Comunidade', icon: Users, tab: AppTab.COMMUNITY, residentOnly: false },
     { label: 'Transporte', icon: Bus, tab: AppTab.TRANSPORT, residentOnly: false },
     { label: 'Assistência Social (Saquá)', icon: Heart, tab: null as AppTab | null, residentOnly: true, scroll: 'carteira-saqua' },
     { label: 'Turismo e Eventos', icon: Calendar, tab: AppTab.EVENTS, residentOnly: false, touristOnly: true },
@@ -98,9 +109,15 @@ const TabHome: React.FC<TabHomeProps> = ({ user, onNavigate }) => {
     { label: 'Saquá', desc: 'Saldo de demonstração R$ 1.250,00', icon: CreditCard, tab: null as AppTab | null, scroll: 'carteira-saqua' },
     { label: 'Tarifa Solidária', desc: 'R$ 2,00 por viagem', icon: Bus, tab: AppTab.TRANSPORT, scroll: null },
     { label: 'PU 24h', desc: 'Urgência todos os dias', icon: Stethoscope, tab: AppTab.HEALTH, scroll: null },
+    { label: 'Clima e Alertas', desc: 'Previsão de exemplo', icon: CloudSun, tab: AppTab.WEATHER, scroll: null },
+    { label: 'Comércio parceiro', desc: 'Empresas de exemplo', icon: Store, tab: AppTab.COMMERCE, scroll: null },
+    { label: 'Comunidade', desc: 'Avisos de exemplo', icon: Users, tab: AppTab.COMMUNITY, scroll: null },
     { label: 'SOS', desc: 'Emergência — simulação', icon: AlertTriangle, tab: AppTab.PANIC, scroll: null },
   ] : [
     { label: 'Transporte', desc: 'Horários de exemplo', icon: Bus, tab: AppTab.TRANSPORT, scroll: null },
+    { label: 'Clima e Alertas', desc: 'Previsão de exemplo', icon: CloudSun, tab: AppTab.WEATHER, scroll: null },
+    { label: 'Comércio parceiro', desc: 'Empresas de exemplo', icon: Store, tab: AppTab.COMMERCE, scroll: null },
+    { label: 'Comunidade', desc: 'Avisos de exemplo', icon: Users, tab: AppTab.COMMUNITY, scroll: null },
     { label: 'Eventos', desc: 'Eventos da cidade', icon: Calendar, tab: AppTab.EVENTS, scroll: null },
   ];
   const pendingActions = isResident ? [
@@ -164,6 +181,25 @@ const TabHome: React.FC<TabHomeProps> = ({ user, onNavigate }) => {
           ))}
         </div>
       </div>
+
+      {/* ===== PAINEL DA CIDADE — VISÃO DO GESTOR (DEMONSTRAÇÃO) ===== */}
+      {isResident && (
+        <div>
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="text-slate-800 font-bold text-lg lg:text-xl">Painel da Cidade</h3>
+            <span className="text-[10px] uppercase tracking-wider bg-slate-100 text-slate-500 rounded-full px-3 py-1">Demonstração — gestor</span>
+          </div>
+          <button onClick={() => onNavigate?.(AppTab.CITYPANEL)} className="w-full text-left bg-white border border-slate-200 rounded-2xl p-4 hover:bg-ocean-50 hover:border-ocean-200 transition-all active:scale-95">
+            <div className="flex items-center gap-3">
+              <LayoutDashboard className="w-6 h-6 text-ocean-600 flex-shrink-0" />
+              <div>
+                <p className="text-sm font-bold text-slate-800">Abrir Painel da Cidade</p>
+                <p className="text-xs text-slate-500 mt-0.5">Filas das PUs, ocorrências e contadores — todos de exemplo, sem dado ao vivo.</p>
+              </div>
+            </div>
+          </button>
+        </div>
+      )}
 
       {/* ===== 3.4 CARTEIRA DIGITAL — DEMONSTRAÇÃO ===== */}
       {isResident && (
