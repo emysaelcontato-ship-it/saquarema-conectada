@@ -15,10 +15,10 @@ View your app in AI Studio: https://ai.studio/apps/drive/1uYqqhlN9kneloJ87hTyyUU
 
 1. Install dependencies:
    `npm install`
-2. Set the `VITE_GROQ_API_KEY` in [.env.local](.env.local) to your Groq API key (free at console.groq.com/keys, see `.env.example`)
+2. Set the `VITE_GROQ_API_KEY` in [.env.local](.env.local) to your Groq API key (free at console.groq.com/keys, see `.env.example`). The code also accepts the lowercase name `vite_groq_api_key` (as created in Vercel), with the uppercase name taking priority.
 3. Run the app:
    `npm run dev`
 
 ## Deploy (Vercel)
 
-Configure the `VITE_GROQ_API_KEY` environment variable in the Vercel project settings (Project Settings → Environment Variables). Without it, the Saquá-IA assistant answers with the built-in local fallback (Llama via Groq is used when the key is set).
+Configure the `VITE_GROQ_API_KEY` environment variable in the Vercel project settings (Project Settings → Environment Variables). The lowercase name `vite_groq_api_key` also works (uppercase takes priority). Without it, the Saquá-IA assistant answers with the built-in local fallback (Llama via Groq is used when the key is set).

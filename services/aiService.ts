@@ -10,7 +10,15 @@ import { UserRole } from "../types";
 
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
 const GROQ_MODEL = "llama-3.3-70b-versatile";
-const apiKey = import.meta.env.VITE_GROQ_API_KEY || "";
+// A chave pode vir como VITE_GROQ_API_KEY (canônico, maiúsculas) ou
+// vite_groq_api_key (minúsculas, como foi criada na Vercel): o define em
+// vite.config.ts injeta a chave resolvida em import.meta.env.VITE_GROQ_API_KEY
+// e em process.env.GROQ_API_KEY; o segundo caminho abaixo é a reserva caso o
+// define não se aplique. Sem chave, o fallback local responde.
+const apiKey =
+  (typeof import.meta !== "undefined" && (import.meta as any).env?.VITE_GROQ_API_KEY) ||
+  (typeof process !== "undefined" && (process as any).env?.GROQ_API_KEY) ||
+  "";
 
 const systemPrompt = (role: UserRole): string =>
   `Você é a 'Saquá-IA', assistente da cidade de Saquarema (RJ), Brasil. ` +
